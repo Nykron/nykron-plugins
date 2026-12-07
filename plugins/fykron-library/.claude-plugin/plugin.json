@@ -1,6 +1,6 @@
 {
   "name": "fykron-library",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Search, read and verify every document in the folders Fykron Library keeps on this computer: Vietnamese and English, scanned or typed, by words, codes, numbers, articles of law, names and SHA-256. Connects to the Fykron Library already installed for this Windows account; nothing leaves the computer.",
   "author": {
     "name": "NYKRON"
