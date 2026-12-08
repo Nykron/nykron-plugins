@@ -8,7 +8,7 @@
     "url": "https://nykron.com"
   },
   "homepage": "https://nykron.com",
-  "repository": "https://github.com/Nykron/claude-plugins",
+  "repository": "https://github.com/Nykron/nykron-plugins",
   "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
   "keywords": ["documents", "search", "full-text", "vietnamese", "ocr", "records", "mcp"]

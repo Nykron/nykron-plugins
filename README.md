@@ -1,6 +1,6 @@
-# NYKRON plugins for Claude
+# NYKRON plugins
 
-A plugin marketplace for Claude Code and Claude Cowork.
+Plugins by NYKRON for AI agents. Today it holds one plugin, for Claude Code and Claude Cowork.
 
 ## fykron-library
 
@@ -28,11 +28,11 @@ plugin contains no program, no credential and no network address, and nothing it
 In Claude Code:
 
 ```
-/plugin marketplace add Nykron/claude-plugins
+/plugin marketplace add Nykron/nykron-plugins
 /plugin install fykron-library@nykron
 ```
 
-In the Claude desktop app: **Customize > Plugins > Add > Add marketplace**, enter `Nykron/claude-plugins`, then install
+In the Claude desktop app: **Customize > Plugins > Add > Add marketplace**, enter `Nykron/nykron-plugins`, then install
 **fykron-library**.
 
 If Fykron Library is not installed or not running, the plugin's tools do not answer. Install Fykron Library first.
