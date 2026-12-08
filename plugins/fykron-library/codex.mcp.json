@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "fykron-library": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["./server/start.js"],
+      "cwd": "."
+    }
+  }
+}

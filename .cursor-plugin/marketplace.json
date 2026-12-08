@@ -1,0 +1,16 @@
+{
+  "name": "nykron",
+  "owner": {
+    "name": "NYKRON"
+  },
+  "metadata": {
+    "description": "NYKRON's plugins for AI agents: Fykron Library, the documents on this computer, searched and read where they are."
+  },
+  "plugins": [
+    {
+      "name": "fykron-library",
+      "source": "./plugins/fykron-library",
+      "description": "Provided by NYKRON. Search, read and verify the documents Fykron Library keeps on this computer, through the Fykron Library installed for this Windows account."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "nykron",
+  "interface": {
+    "displayName": "NYKRON"
+  },
+  "plugins": [
+    {
+      "name": "fykron-library",
+      "source": {
+        "source": "local",
+        "path": "./plugins/fykron-library"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

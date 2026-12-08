@@ -1,6 +1,8 @@
 # NYKRON plugins
 
-Plugins by NYKRON for AI agents. Today it holds one plugin, for Claude Code and Claude Cowork.
+Plugins by NYKRON for AI agents: Claude Code and Claude Cowork, Codex, and Cursor. Each agent reads its own files here
+(`.claude-plugin/`, `.agents/plugins/` and `.codex-plugin/`, `.cursor-plugin/`), and every plugin is released for all of them
+under one version.
 
 ## fykron-library
 
@@ -18,10 +20,10 @@ plugin contains no program, no credential and no network address, and nothing it
 ### Requirements
 
 - Windows, with Fykron Library installed for your account.
-- Node.js on the path (`node`), which starts the program. Without it, Fykron Library's installer gives Claude Code the same
-  tools directly.
-- Claude Code (terminal or the Code tab of the desktop app), or Cowork running on the same computer. Chat on claude.ai in a
-  browser or on a phone cannot start a program on your computer, so the plugin does nothing there.
+- Node.js on the path (`node`), which starts the program. Without it, Fykron Library's installer gives Claude Code and Codex
+  the same tools directly.
+- Claude Code (terminal or the Code tab of the desktop app), Cowork, Codex or Cursor, running on the same computer. Chat on
+  claude.ai in a browser or on a phone cannot start a program on your computer, so the plugin does nothing there.
 
 ### Install
 
@@ -34,6 +36,18 @@ In Claude Code:
 
 In the Claude desktop app: **Customize > Plugins > Add > Add marketplace**, enter `Nykron/nykron-plugins`, then install
 **fykron-library**.
+
+In Codex:
+
+```
+codex plugin marketplace add Nykron/nykron-plugins
+codex plugin add fykron-library@nykron
+```
+
+In Cursor, add the marketplace `Nykron/nykron-plugins` and install **Fykron Library**.
+
+Fykron Library's installer also gives Cursor the same tools directly, so a person who installs the plugin in Cursor too may
+see each tool twice there.
 
 If Fykron Library is not installed or not running, the plugin's tools do not answer. Install Fykron Library first.
 

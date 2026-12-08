@@ -1,0 +1,26 @@
+{
+  "name": "fykron-library",
+  "version": "1.6.0",
+  "description": "Provided by NYKRON. Search, read and verify every document in the folders Fykron Library keeps on this computer: Vietnamese and English, scanned or typed, by words, codes, numbers, articles of law, names and SHA-256. Connects to the Fykron Library already installed for this Windows account; nothing leaves the computer.",
+  "author": {
+    "name": "NYKRON",
+    "url": "https://nykron.com"
+  },
+  "homepage": "https://nykron.com",
+  "repository": "https://github.com/Nykron/nykron-plugins",
+  "license": "MIT",
+  "keywords": ["documents", "search", "full-text", "vietnamese", "ocr", "records", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./codex.mcp.json",
+  "interface": {
+    "displayName": "Fykron Library",
+    "shortDescription": "The documents on this computer, searched and read where they are",
+    "longDescription": "Provided by NYKRON. Search, read and verify every document in the folders Fykron Library keeps on this computer: Vietnamese and English, scanned or typed, by words, document numbers, amounts, articles of law, file names and SHA-256. It starts the Fykron Library installed for this Windows account; nothing leaves the computer.",
+    "developerName": "NYKRON",
+    "category": "Productivity",
+    "capabilities": ["Read"],
+    "websiteURL": "https://nykron.com",
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png"
+  }
+}
