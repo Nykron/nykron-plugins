@@ -1,7 +1,8 @@
 {
   "name": "nykron",
   "owner": {
-    "name": "NYKRON"
+    "name": "NYKRON",
+    "url": "https://nykron.com"
   },
   "metadata": {
     "description": "NYKRON's plugins for Claude: Fykron Library, the documents on this computer, searched and read where they are."
@@ -9,9 +10,15 @@
   "plugins": [
     {
       "name": "fykron-library",
+      "displayName": "Fykron Library",
       "source": "./plugins/fykron-library",
-      "description": "Search, read and verify the documents Fykron Library keeps on this computer, through the Fykron Library installed for this Windows account.",
-      "version": "1.5.1"
+      "description": "Provided by NYKRON. Search, read and verify the documents Fykron Library keeps on this computer, through the Fykron Library installed for this Windows account.",
+      "author": {
+        "name": "NYKRON",
+        "url": "https://nykron.com"
+      },
+      "homepage": "https://nykron.com",
+      "version": "1.5.2"
     }
   ]
 }

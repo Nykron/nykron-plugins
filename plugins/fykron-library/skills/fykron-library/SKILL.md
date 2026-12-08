@@ -1,6 +1,6 @@
 ---
 name: fykron-library
-description: Find, read and check the person's own documents through Fykron Library on this computer - contracts, invoices, tax filings, bank statements, legal texts, letters, drawings, mail - by words, document numbers, amounts, article numbers ("Điều 12"), file names or SHA-256. Use whenever a question is about what a document says, where a document is, or whether a file changed, before guessing or asking the person.
+description: Find, read and check the documents on this computer through Fykron Library - contracts, invoices, tax filings, bank statements, legal texts, letters, drawings, mail - by words, document numbers, amounts, article numbers ("Điều 12"), file names or SHA-256. Use whenever a question is about what a document says, where a document is, or whether a file changed, before guessing or asking.
 ---
 
 # Fykron Library
