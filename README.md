@@ -59,6 +59,20 @@ If Fykron Library is not installed or not running, the plugin's tools do not ans
 - `propose_folder` only proposes a folder. Fykron Library asks you from its tray icon, and nothing is added unless you accept.
 - Text returned from documents is labelled as document content, not instructions.
 
+### Versions and releases
+
+NYKRON's standard (workspace RULE 10): a plugin is versioned `YY.M.N`, for example `26.12.1`. `YY.M` is the UTC year and
+month of the release and `N` is this repository's release counter for that plugin, which only goes up and is never reset. The
+form is valid SemVer, so the marketplaces of Claude, Codex and Cursor still compare it as an increasing version. There is no
+`-rc` or `-beta` suffix.
+
+- The version lives in one file per plugin, `plugins/<plugin>/VERSION`. `node scripts/version.mjs sync` writes it into the
+  three `plugin.json` manifests and the marketplace manifest, so they cannot drift; edit nothing by hand.
+- `node scripts/version.mjs check` fails unless the form is right, every manifest agrees, and the version is above the last
+  release. It runs as a pre-commit hook (`git config core.hooksPath .githooks`) and in GitHub Actions.
+- `node scripts/version.mjs next` prints the next version. To release: write it to `VERSION`, run `sync` and `check`, commit,
+  then tag that commit `<plugin>/v<YY.M.N>` (for example `fykron-library/v26.12.1`) and push.
+
 ### License
 
 The plugin's files are under the MIT License (`plugins/fykron-library/LICENSE`). It covers the plugin only, not the Fykron
