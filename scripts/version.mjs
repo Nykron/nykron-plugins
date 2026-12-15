@@ -3,8 +3,9 @@
 //   node scripts/version.mjs sync    write each plugin's VERSION into its manifests and the marketplace manifests
 //   node scripts/version.mjs check   fail unless every manifest agrees with VERSION, the form is YY.M.N, and it is
 //                                    above the last release (the newest tag <plugin>/v<YY.M.N>)
-//   node scripts/version.mjs next    print the next version for a release made now (UTC year and month, counter + 1)
+//   node scripts/version.mjs next    print the next version for a release made now; --at <ISO instant> for another time
 //
+// YY.M is the UTC year and month of the release, N counts that month's releases of the plugin from 1.
 // One source per plugin: plugins/<plugin>/VERSION. Tags: <plugin>/v<YY.M.N>. No pre-release suffix.
 // Plain-text edits (not JSON re-serialising) so the manifests keep their formatting.
 import { execFileSync } from 'node:child_process';
@@ -123,13 +124,17 @@ if (command === 'sync') {
     if (!failed) console.log(`${p} ${v}: ok (tag ${p}/v${v}${last ? `, last release ${last.version}` : ', no release tag yet'})`);
   }
 } else if (command === 'next') {
-  const now = new Date();
+  const at = process.argv.indexOf('--at');
+  const now = at > 0 ? new Date(process.argv[at + 1]) : new Date();
+  const [yy, m] = [now.getUTCFullYear() % 100, now.getUTCMonth() + 1];
+  // N of a version of this month, 0 for any other: a new month starts again at 1.
+  const counterOf = (v) => { const [y, mm, n] = parse(v); return y === yy && mm === m ? n : 0; };
   for (const p of plugins) {
     const last = lastRelease(p);
-    const counter = Math.max(last ? parse(last.version)[2] : 0, parse(sourceOf(p))[2]);
-    const yy = now.getUTCFullYear() % 100;
-    const m = now.getUTCMonth() + 1;
-    const v = `${yy}.${m}.${last ? counter + 1 : counter}`;
+    // VERSION may already hold this month's next number, written but not tagged yet.
+    const n = Math.max(last ? counterOf(last.version) + 1 : 1, counterOf(sourceOf(p)));
+    const v = `${yy}.${m}.${n}`;
+    if (last && cmp(parse(v), parse(last.version)) <= 0) { fail(`${p}: ${v} is not above the last release ${last.version}; the clock is behind it`); continue; }
     console.log(`${p}: ${v}  (tag ${p}/v${v})`);
   }
 } else {

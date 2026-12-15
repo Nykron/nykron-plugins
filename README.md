@@ -62,8 +62,9 @@ If Fykron Library is not installed or not running, the plugin's tools do not ans
 ### Versions and releases
 
 NYKRON's standard (workspace RULE 10): a plugin is versioned `YY.M.N`, for example `26.12.1`. `YY.M` is the UTC year and
-month of the release and `N` is this repository's release counter for that plugin, which only goes up and is never reset. The
-form is valid SemVer, so the marketplaces of Claude, Codex and Cursor still compare it as an increasing version. There is no
+month of the release and `N` is the number of that plugin's release within the month: 1 for the first release of each UTC month,
+then counting on. `27.1.1` is above `26.12.7` because the year and month are compared first. The form is valid SemVer, so the
+marketplaces of Claude, Codex and Cursor still compare it as an increasing version. There is no
 `-rc` or `-beta` suffix.
 
 - The version lives in one file per plugin, `plugins/<plugin>/VERSION`. `node scripts/version.mjs sync` writes it into the

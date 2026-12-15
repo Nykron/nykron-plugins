@@ -7,3 +7,4 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - run: node scripts/version.mjs check
+      - run: node --test scripts/version.test.mjs
