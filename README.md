@@ -57,6 +57,9 @@ If Fykron Library is not installed or not running, the plugin's tools do not ans
   about files already in the library, and they never open a file for writing.
 - `annotate` writes a note or tags into the library, marked as written by an agent. It never changes the file itself.
 - `propose_folder` only proposes a folder. Fykron Library asks you from its tray icon, and nothing is added unless you accept.
+- Its hooks tell each new session which folders the library keeps, and refuse a shell command that would search inside one of them,
+  saying to ask the library first. The agent can still run such a command by putting `FYKRON_CHECKED=1` in front of it. Where
+  Fykron Library cannot answer, the hooks say nothing and stop nothing.
 - Text returned from documents is labelled as document content, not instructions.
 
 ### Versions and releases

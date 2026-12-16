@@ -13,5 +13,6 @@
   "logo": ".claude-plugin/icon.png",
   "keywords": ["documents", "search", "full-text", "vietnamese", "ocr", "records", "mcp"],
   "skills": "./skills/",
+  "hooks": "./hooks/grok-build.json",
   "mcpServers": "./.mcp.json"
 }

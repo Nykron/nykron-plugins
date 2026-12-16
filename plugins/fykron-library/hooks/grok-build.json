@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [{ "type": "command", "command": "node ./server/start.js hook", "timeout": 10 }],
+    "beforeShellExecution": [{ "type": "command", "command": "node ./server/start.js hook", "timeout": 10 }]
+  }
+}

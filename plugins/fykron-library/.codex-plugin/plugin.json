@@ -11,6 +11,7 @@
   "license": "MIT",
   "keywords": ["documents", "search", "full-text", "vietnamese", "ocr", "records", "mcp"],
   "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
   "mcpServers": "./codex.mcp.json",
   "interface": {
     "displayName": "Fykron Library",
