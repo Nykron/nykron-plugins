@@ -12,16 +12,17 @@ scanned or typed:
 - by words, document numbers, amounts, articles of law (for example "Điều 12"), file names or SHA-256;
 - with the file's path and the place in it (page, sheet, slide or heading) for everything found.
 
-The plugin starts the Fykron Library program already installed for your Windows account
-(`%LOCALAPPDATA%\Programs\Fykron Library\current\FykronLibrary.exe mcp`), through a short Node.js script,
-`plugins/fykron-library/server/start.js`, that uses only Node.js's built-in modules. Everything runs on your computer. The
-plugin contains no program, no credential and no network address, and nothing it reads leaves your machine.
+Claude Code starts the Fykron Library program already installed for your Windows account directly
+(`%LOCALAPPDATA%\Programs\Fykron Library\current\FykronLibrary.exe mcp`). That command hands the session to the one Fykron
+Library keeps running for the account, so every session shares one server. The plugin's hooks, and Codex and Cursor, go through
+a short Node.js script, `plugins/fykron-library/server/start.js`, that uses only Node.js's built-in modules. Everything runs on
+your computer. The plugin contains no program, no credential and no network address, and nothing it reads leaves your machine.
 
 ### Requirements
 
 - Windows, with Fykron Library installed for your account.
-- Node.js on the path (`node`), which starts the program. Without it, Fykron Library's installer gives Claude Code and Codex
-  the same tools directly.
+- Node.js on the path (`node`), for the hooks, and for Codex and Cursor to start the program. Without it, Claude Code's tools
+  still answer, and Fykron Library's installer gives Codex the same tools directly.
 - Claude Code (terminal or the Code tab of the desktop app), Cowork, Codex or Cursor, running on the same computer. Chat on
   claude.ai in a browser or on a phone cannot start a program on your computer, so the plugin does nothing there.
 

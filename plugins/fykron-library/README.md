@@ -9,14 +9,15 @@ scanned or typed: contracts, official letters, decisions, invoices, statements, 
 
 ## How it works
 
-The plugin starts the Fykron Library program already installed for your Windows account, through a short Node.js script,
-`server/start.js`, that uses only Node.js's built-in modules. Everything runs on your computer. The plugin contains no program,
-no credential and no network address, and nothing it reads leaves your machine.
+The plugin starts the Fykron Library program already installed for your Windows account directly. The program hands the
+session to the one Fykron Library keeps running for the account, so every session shares one server. Its hooks go through a
+short Node.js script, `server/start.js`, that uses only Node.js's built-in modules. Everything runs on your computer. The plugin
+contains no program, no credential and no network address, and nothing it reads leaves your machine.
 
 ## Requirements
 
 - Windows, with Fykron Library installed for your account (https://nykron.com).
-- Node.js on the path (`node`).
+- Node.js on the path (`node`), for the hooks. The tools answer without it.
 - Claude Code or Cowork on the same computer. Chat on claude.ai in a browser or on a phone cannot start a program on your
   computer, so the plugin does nothing there.
 
